@@ -7,8 +7,8 @@
   <title>LYL — A world of my own.</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preload" as="image" href="./lake.webp">
-  <script type="module" crossorigin src="./assets/index-CihupkL5.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-wH20nqOI.css">
+  <script type="module" crossorigin src="./assets/index-DTfmukJ0.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dnovax-8.css">
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -35,6 +35,7 @@
         <svg viewBox="100 115 116 111" aria-hidden="true"><use href="#signature"/></svg>
       </a>
       <div class="tools">
+        <button type="button" id="play-motion" hidden>开启动效</button>
         <button id="sound" type="button" aria-pressed="false" aria-label="环境音">
           <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
           <span class="sound-label">Sound <span id="status">off</span></span>
@@ -64,7 +65,10 @@
         <a href="#learn">Learn <small>学习</small></a>
         <a href="#memories">Memories <small>回忆</small></a>
       </nav>
-      <button id="replay" type="button">重播开场 <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="1.5" fill="none" d="M3 12a9 9 0 1 1 3 7M3 5v7h7"/></svg></button>
+      <div class="options">
+        <button id="replay" type="button">重播开场 <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="1.5" fill="none" d="M3 12a9 9 0 1 1 3 7M3 5v7h7"/></svg></button>
+        <button id="motion" type="button" aria-pressed="false" aria-label="完整动效">开启动效</button>
+      </div>
     </aside>
   </main>
   <div id="intro" hidden>
