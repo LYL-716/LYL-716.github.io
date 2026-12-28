@@ -1,80 +1,54 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#050c19">
-  <title>LYL — A world of my own.</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="preload" as="image" href="./lake.webp">
-  <script type="module" crossorigin src="./assets/index-DTfmukJ0.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dnovax-8.css">
+  <meta name="theme-color" content="#020611">
+  <title>LYL</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-pcRc0bLQ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-4WkGf2D7.css">
 </head>
 <body>
-  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <path id="stroke" d="M127 163 C150 159 178 134 174 123 C172 116 163 121 157 131 C145 150 138 199 117 216 C104 228 101 216 114 210 C140 199 159 234 214 193"/>
-      <mask id="reveal" maskUnits="userSpaceOnUse" x="99" y="113" width="118" height="114">
-        <use href="#stroke" fill="none" stroke="white" stroke-width="16" stroke-linecap="round" id="ink"/>
-      </mask>
-      <filter id="knockout" color-interpolation-filters="sRGB">
-        <feColorMatrix values="0 0 0 0 .98  0 0 0 0 .94  0 0 0 0 .87  1.12 0 0 0 -.055"/>
-      </filter>
-      <g id="signature"><image href="./signature.png" width="360" height="279" filter="url(#knockout)"/></g>
-      <path id="arrow" d="M3 12h18m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.25"/>
-    </defs>
-  </svg>
-  <main class="world">
-    <div class="landscape" aria-hidden="true"></div>
-    <div class="sculpture" aria-hidden="true">
-      <svg class="still" viewBox="88 97 143 143"><use href="#signature"/></svg>
-    </div>
-    <canvas id="light" aria-hidden="true"></canvas>
-    <header>
-      <a href="#home" class="logo" aria-label="LYL 首页">
-        <svg viewBox="100 115 116 111" aria-hidden="true"><use href="#signature"/></svg>
-      </a>
-      <div class="tools">
-        <button type="button" id="play-motion" hidden>开启动效</button>
-        <button id="sound" type="button" aria-pressed="false" aria-label="环境音">
-          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="sound-label">Sound <span id="status">off</span></span>
-        </button>
-        <button id="menu" type="button" aria-expanded="false" aria-controls="directory">
-          <span>Menu</span><span class="burger" aria-hidden="true"></span>
-        </button>
-      </div>
-    </header>
-    <section class="copy" aria-live="polite" aria-atomic="true">
-      <h1 lang="en">A world<br>of <em>my own</em><span>.</span></h1>
-      <p class="caption">一笔，三个世界</p>
-    </section>
-    <button class="explore" type="button">
-      <span class="disc"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></span>
-      <span>Scroll to explore</span>
+  <main id="studio" aria-label="LYL 三个世界">
+    <canvas id="art" aria-hidden="true"></canvas>
+    <div id="fallback" hidden aria-hidden="true"></div>
+    <button class="icon tool" id="back" aria-label="返回上一级" hidden>
+      <svg viewBox="0 0 32 32"><path d="M27 16H5m10-10L5 16l10 10"/></svg>
     </button>
-    <nav class="chapters" aria-label="三个世界">
-      <a href="#create"><span class="number">01</span><strong>Create</strong><span class="cn">创造</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
-      <a href="#learn"><span class="number">02</span><strong>Learn</strong><span class="cn">学习</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
-      <a href="#memories"><span class="number">03</span><strong>Memories</strong><span class="cn">回忆</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button class="icon tool" id="options" aria-label="偏好设置" aria-haspopup="dialog">
+      <svg viewBox="0 0 32 32" fill="currentColor" stroke="none"><circle cx="6" cy="16" r="1.55"/><circle cx="16" cy="16" r="1.55"/><circle cx="26" cy="16" r="1.55"/></svg>
+    </button>
+    <button id="unfold" class="tool icon" aria-label="展开三个世界">
+      <svg viewBox="0 0 32 32"><path d="m6 12 10 10 10-10"/></svg>
+    </button>
+    <nav id="worlds" hidden aria-label="选择一个世界">
+      <button class="hit" aria-label="创造" data-label="创造"></button>
+      <button class="hit" aria-label="学习" data-label="学习"></button>
+      <button class="hit" aria-label="回忆" data-label="回忆"></button>
     </nav>
-    <aside id="directory" aria-label="导航" hidden>
-      <nav>
-        <a href="#home">Home <small>首页</small></a>
-        <a href="#create">Create <small>创造</small></a>
-        <a href="#learn">Learn <small>学习</small></a>
-        <a href="#memories">Memories <small>回忆</small></a>
-      </nav>
-      <div class="options">
-        <button id="replay" type="button">重播开场 <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="1.5" fill="none" d="M3 12a9 9 0 1 1 3 7M3 5v7h7"/></svg></button>
-        <button id="motion" type="button" aria-pressed="false" aria-label="完整动效">开启动效</button>
-      </div>
-    </aside>
+    <div id="indicators" hidden aria-label="切换世界">
+      <button aria-label="切换至创造"></button><button aria-label="切换至学习"></button><button aria-label="切换至回忆"></button>
+    </div>
+    <button id="model" class="hit" aria-label="四足机器狗，拖动旋转，点击查看详情" data-label="查看样机" hidden></button>
+    <div id="courses" hidden>
+      <button class="hit" aria-label="高等数学" data-label="高等数学"></button>
+      <button class="hit" aria-label="IELTS" data-label="IELTS"></button>
+    </div>
+    <div id="drops" role="group" aria-label="回忆时间轴演示" hidden></div>
+    <div class="sr" id="status" role="status"></div>
   </main>
-  <div id="intro" hidden>
-    <svg viewBox="100 115 116 111" aria-label="L"><use href="#signature" mask="url(#reveal)"/></svg>
-    <p>A world of my own.</p>
-    <button id="skip" type="button">跳过 <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
-  </div>
+  <dialog id="prefs" aria-label="偏好设置">
+    <button class="close icon" aria-label="关闭设置"></button>
+    <button id="sound" aria-pressed="false">环境音 <span>关</span></button>
+    <button id="motion" aria-pressed="true">完整动效 <span>开</span></button>
+    <button id="replay">重播开场 <span>↺</span></button>
+    <details><summary>操作说明</summary><p>滚轮或上下滑动展开与收回笔迹。指向装置后重新下滚推进，反向滚动退回，点击可直达。手机横滑切换，轻触显示名称，再次轻触进入，也可上滑推进。</p><p>拖动机器狗旋转，拖动时间轴浏览水滴。用方向键切换，回车确认，Esc 返回。轻点空白处可唤出控件。</p></details>
+  </dialog>
+  <dialog id="reader" aria-labelledby="heading">
+    <button class="close icon" aria-label="关闭并返回"></button>
+    <article></article>
+  </dialog>
+  <noscript>请开启 JavaScript 以体验交互场景。</noscript>
 </body>
 </html>
